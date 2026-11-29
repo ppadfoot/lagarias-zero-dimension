@@ -1,5 +1,7 @@
 # Powers of two in ternary: zero-dimensional exceptional sets
 
+Contact email: <yuzhakovtimofei@gmail.com>
+
 **Timofei Iuzhakov** · Research preprint · **Version 4.0.0 — 12 November 2026**
 
 The paper proves the dimension assertions in two conjectures of Lagarias: the 3-adic conjecture and the real conjecture. In both settings, it also proves the stronger conclusion of packing dimension zero. Version 2 added uniform finite-visit control. Version 3 added generic absence of three visits, digital rigidity and linear-order multiplier counting. **Version 4 now determines the generalized exceptional dimension exactly, computes the typical multiplicative-intersection dimension, and resolves the circle dimension question.**
