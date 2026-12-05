@@ -2,11 +2,25 @@
 
 Contact email: <yuzhakovtimofei@gmail.com>
 
-**Timofei Iuzhakov** · Research preprint · **Version 4.0.0 — 12 November 2026**
+**Timofei Iuzhakov** · Research preprint · **Working revision of 5 December 2026**
+
+## Integer multipliers with a positive-dimensional intersection have density one half
+
+Let $\Sigma$ be the set of 3-adic integers whose ternary digits are 0 or 1, and let $M_H(X)$ count the positive integers $M\le X$ for which $\{x\in\Sigma:Mx\in\Sigma\}$ has positive Hausdorff dimension. Theorem 14.8 gives
+
+$$
+M_H(X)=\frac{X}{2}+O_\varepsilon\!\left(\frac{X}{(\log X)^{1-\varepsilon}}\right)\qquad(0<\varepsilon<1).
+$$
+
+For every fixed $0<\varepsilon<1$, this gives a quantitative answer to Lagarias's Problem 1.11. A carry cycle forces one sign and exponent to work simultaneously across the large prime divisors of $M+1$. A sieve bounds how often this can happen. After removing powers of 3, a multiplier with residue 2 modulo 3 has only the zero intersection point. The proof shows that almost every integer in the other unit class, 1 modulo 3, gives positive dimension. Whether the orbit of the fixed point 1 visits $\Sigma$ only finitely often under doubling remains open.
+
+[Revised manuscript (PDF)](paper/lagarias_zero_dimension.pdf) · [Proof in Section 14 (LaTeX)](paper/positive_density_section.tex) · [Read the proof on GitHub](paper/multiplier-density.md) · [Lagarias's original question](https://doi.org/10.1112/jlms/jdn080) · [Reproduce the finite check](verification/verify_multiplier_density.py)
+
+## Earlier results
 
 The paper proves the dimension assertions in two conjectures of Lagarias: the 3-adic conjecture and the real conjecture. In both settings, it also proves the stronger conclusion of packing dimension zero. Version 2 added uniform finite-visit control. Version 3 added generic absence of three visits, digital rigidity and linear-order multiplier counting. **Version 4 now determines the generalized exceptional dimension exactly, computes the typical multiplicative-intersection dimension, and resolves the circle dimension question.**
 
-[**Read the current paper — 54 pages**](https://github.com/ppadfoot/lagarias-zero-dimension/releases/download/v4.0.0/lagarias_zero_dimension.pdf) · [v4 release](https://github.com/ppadfoot/lagarias-zero-dimension/releases/tag/v4.0.0) · [v3](https://github.com/ppadfoot/lagarias-zero-dimension/releases/tag/v3.0.0) · [v2](https://github.com/ppadfoot/lagarias-zero-dimension/releases/tag/v2.0.0) · [Original v1](https://github.com/ppadfoot/lagarias-zero-dimension/releases/tag/v1.0.0) · [How to cite](#citation)
+[**Archived v4.0.0 paper — 54 pages**](https://github.com/ppadfoot/lagarias-zero-dimension/releases/download/v4.0.0/lagarias_zero_dimension.pdf) · [v4 release](https://github.com/ppadfoot/lagarias-zero-dimension/releases/tag/v4.0.0) · [v3](https://github.com/ppadfoot/lagarias-zero-dimension/releases/tag/v3.0.0) · [v2](https://github.com/ppadfoot/lagarias-zero-dimension/releases/tag/v2.0.0) · [Original v1](https://github.com/ppadfoot/lagarias-zero-dimension/releases/tag/v1.0.0) · [How to cite](#citation)
 
 ## Version 4: exact dimensions and the circle problem
 
@@ -74,7 +88,7 @@ For the ternary Cantor set $`K_{01}\subset[0,1/2]`$ with digits 0 and 1 after th
 
 These are complete qualitative results for infinite families. The first argument uses digital rigidity and exact nonlinear prefix blocks. The second independently connects carry graphs, rational Cantor points, multiplicative orders and a divisibility sieve. Neither uses the earlier dimension theorem as an unproved shortcut.
 
-**Scope:** the almost-everywhere theorem does not select $`b=2`$. Neither $`1\notin E_2`$ nor $`M_H(X)\sim X/2`$ is proved. Positive lower density does not assert existence of a natural-density limit. The varying-base theorem is not a numbered conjecture from Lagarias's original paper.
+The generic-base theorem in version 3 leaves the prescribed base $b=2$ open. Theorem 14.8 in the working revision determines the density of integer multipliers.
 
 [Complete inventory and selection](INVENTORY.md) · [Question attribution](audit/v3/source_question_map.txt) · [Fresh reviews](audit/v3/README.md) · [Checklist](PUBLICATION_CHECKLIST.json)
 
@@ -143,13 +157,13 @@ The full-digit condition is essential: Lagarias's different problem using only t
 
 ## What this means for Erdős Problem 406
 
-These results determine the dimensions of the exceptional sets and strengthen the 3-adic result to a uniform finite-visit statement. Erdős's original question asks whether the particular starting value **1** is exceptional. **The assertion $`1\notin E_2`$ remains open here:** a zero-dimensional set can still contain that point. Countability and emptiness are also not established by these dimension theorems.
+These results determine the dimensions of the exceptional sets and strengthen the 3-adic result to a uniform finite-visit statement. Erdős's original question asks whether the particular starting value **1** is exceptional. **The assertion $`1\notin E_2`$ remains open here:** a zero-dimensional set can still contain that point. Whether $E_2$ is countable, or even equals $\{0\}$, also remains open here.
 
 ## Papers, proofs and verification
 
 | Resource | Contents |
 | --- | --- |
-| [Current paper](paper/lagarias_zero_dimension.pdf) and [LaTeX source](paper/lagarias_zero_dimension.tex) | Complete v4 manuscript: all v1–v3 proofs, three new sections, and the unchanged causal-container appendix |
+| [Current paper](paper/lagarias_zero_dimension.pdf) and [LaTeX source](paper/lagarias_zero_dimension.tex) | Working revision including the density theorem and its proof in Section 14 |
 | [Version history](CHANGELOG.md) | Results introduced in each manuscript version, with links to the corresponding papers |
 | [Verification code](code/) and [recorded results](verification/combined_summary.json) | Original finite-container checks, exact linear checks, 632,835 real-transfer identities and 5,400 affine-carry identities |
 | [New v4 checks](code/v4/) and [recorded results](verification/v4/summary.json) | Five additional programs: generalized bounds, capacities and coding, generic-intersection identities, and exact circle transfer |
@@ -177,7 +191,7 @@ The finite programs supplement the general proofs. The manuscript and code recei
 
 **Keep the same citation key and identify the version:** v1 for the original 3-adic theorem; v2 for finite visits or the real theorem; v3 for rigidity, generic-base and linear-counting results; v4 for the exact generalized and typical dimensions or the circle theorem. The v1, v2, v3 and v4 releases retain their own papers, source archives and dates. The repository's current README may receive explanatory updates between manuscript releases; use a versioned release for a fixed reference.
 
-[CITATION.cff](CITATION.cff) and [CITATION.bib](CITATION.bib) describe the current manuscript:
+[CITATION.cff](CITATION.cff) and [CITATION.bib](CITATION.bib) identify the latest tagged release, v4.0.0:
 
 ```bibtex
 @unpublished{iuzhakov2026lagarias,

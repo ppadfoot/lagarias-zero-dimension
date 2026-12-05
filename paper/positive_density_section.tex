@@ -1,8 +1,8 @@
 % Author: Timofei Iuzhakov
 % Integration: amsmath, amssymb, amsthm, mathrsfs; theorem, lemma, proposition,
 % remark and proof environments. Bibliography keys: Lagarias, KP2005,
-% AL2014. No other local file is a mathematical dependency.
-\section{Summable denominators and positive-density multipliers}
+% AL2014, Williams1974, AKK. No other local file is a mathematical dependency.
+\section{Summable denominators and the density of integer multipliers}
 \label{sec:positive-density}
 
 Write
@@ -32,8 +32,8 @@ There are constants $c_1,c_2>0$ such that, for all sufficiently large $X$,
 \[
  M_H(X)\geq c_1X,\qquad M_H(X)-M_C(X)\geq c_2X.
 \]
-In particular $M_H(X)\asymp X$. This theorem does not assert that
-$M_H(X)/X$ has a limit, nor that this limit is $1/2$.
+In particular $M_H(X)\asymp X$. Theorem~\ref{thm:pd-asymptotic}
+below determines the leading constant.
 \end{theorem}
 
 The proof uses reduced denominators in the ordinary middle-thirds set
@@ -126,7 +126,7 @@ $3$-adic similarity and preserves dimension.
 
 For $n\geq2$ with $(n,3)=1$ let $\operatorname{ord}_n(3)$ be the multiplicative order
 of $3$ modulo $n$, and let $\lambda(n)$ be Carmichael's function.
-The only non-elementary input in this section is the following
+The small-order bound uses the following
 unconditional estimate, stated as Lemma~10 of \cite{KP2005}:
 \begin{equation}\label{eq:pd-kp}
  \#\{n\leq X:\lambda(n)\leq n\exp(- (\log\log n)^3)\}
@@ -166,7 +166,7 @@ $\sum_{e\geq2}(h*\mu)(p^e)/p^e=O(p^{-3/2})$.
 The same argument gives $\sum_{n\leq X}h(n)\ll X$, so
 $R(n)>X^{1/20}$ for at most $O(X^{39/40})$ integers $n\leq X$.
 
-We also need the elementary inequality
+Lemma~5 of \cite{KP2005}, specialized to the base $3$, gives
 \begin{equation}\label{eq:pd-order-product}
  \operatorname{ord}_n(3)\geq
        \frac{\lambda(n)}n\prod_{p\mid n}\operatorname{ord}_p(3)
@@ -312,10 +312,201 @@ $M_H(X)\asymp X$.
 \end{proof}
 
 \begin{remark}
-The positive density proved above belongs to the explicit sifted
-subfamily $\{q-1:q\in\mathcal Q\}$, not necessarily to all of
-$\mathcal M_H$. The separation estimate is not a linear lower bound
-for $M_C(X)$. These results concern varying integer multipliers; they
-make no finiteness assertion about the visits of a fixed nonzero
-$3$-adic point under multiplication by powers of $2$.
+The sieve above gives the density of the explicit subfamily
+$\{q-1:q\in\mathcal Q\}$. We now use several prime divisors of $M+1$
+simultaneously to count the whole of $\mathcal M_H$.
 \end{remark}
+
+\subsection{The density of all integer multipliers}
+
+\begin{theorem}\label{thm:pd-asymptotic}
+For every fixed $0<\varepsilon<1$, as $X\to\infty$,
+\[
+ M_H(X)=\frac{X}{2}+
+ O_\varepsilon\!\left(\frac{X}{(\log X)^{1-\varepsilon}}\right).
+\]
+In particular $\mathcal M_H$ has natural density $1/2$.
+\end{theorem}
+
+Lagarias asks for bounds on this count over the positive integers
+in \cite[Problem~1.11]{Lagarias}. The graph construction of
+\cite{AL2014} computes the dimension for a specified multiplier.
+Explicit infinite families and digit statistics are studied in \cite{ABL}.
+Finite integer quotients, the subject of Problem~1.10, are studied in
+\cite[Section~1.4]{BaiEtAl}. Yu's estimate \cite[Theorem~1.3]{Yu2026}
+counts exponents $n$ for which $2^n$ itself omits the digit $2$.
+The argument below uses the carry graph and Theorem~\ref{thm:pd-denominators}.
+It is independent of the dimension theorems for exceptional sets and
+of the Haar-typical parameter result in Section~\ref{typical:section}.
+
+\begin{lemma}[A common exponent for the prime divisors]\label{lem:pd-prime}
+Let $M>1$, $M\equiv1\pmod3$ and $q=M+1$. Let $g>1$ be an odd
+squarefree divisor of $q$. Suppose that for each $p\mid g$ prime
+there is no $a\in\mathscr D$ with $p\mid a\mid q$. If $\dim_H C_M=0$,
+there are $k\ge1$ and $s\in\{1,-1\}$ such that
+\[
+ 2\equiv s3^k\pmod g .
+\]
+\end{lemma}
+\begin{proof}
+Put $n=2c+1$ for each reachable carry, so $0<n<q$. The transition
+\eqref{eq:pd-carry}, with input and output trits $a,b$, becomes
+\[
+ 3n'=n+2aq+2(1-a-b).
+\]
+Delete states with $g\mid n$ and keep the vertices reachable from
+$n=1$ in the remaining graph. A vertex with one original exit has
+$3n'\equiv n\pmod g$. At a vertex with two original exits the two
+residues for $3n'$ are $n+2$ and $n-2$. Their difference is $4$,
+so at least one exit survives since $g>1$ is odd. Every retained
+vertex thus has a retained exit.
+
+Take a terminal strongly connected component of the retained graph.
+If it has two exits at a vertex, following each by a return path gives
+two return words $U,V$ with distinct first input digits. Arbitrary
+concatenations of $UV$ and $VU$, after a fixed prefix, form a subset
+of $C_M$ of dimension $\log 2/((|U|+|V|)\log 3)>0$. Thus under the
+zero-dimension hypothesis the component is a directed cycle.
+
+If each of its vertices originally had one exit, the cycle calculation
+in Lemma~\ref{lem:pd-terminal} gives $n/q\in\mathcal C\cap(0,1)$.
+As $g$ is squarefree and $g\nmid n$, some $p\mid g$ does not divide
+$n$. The reduced denominator of $n/q$ belongs to $\mathscr D$,
+divides $q$, and is divisible by $p$. This contradicts the hypothesis.
+
+At each cycle vertex that originally had two exits, one target was
+deleted. Indeed, any undeleted target of a reachable vertex is
+reachable, and terminality would keep it in the component. Thus
+$n\equiv\pm2\pmod g$ at each such vertex, and the retained exit gives
+$3n'\equiv2n\pmod g$. If the next such vertex is $k\ge1$ steps away
+(possibly the same vertex after one turn), the intervening one-exit
+transitions give $3^k n_{\rm next}\equiv2n\pmod g$.
+Both endpoint residues are $\pm2$ modulo the entire modulus $g$.
+Cancelling the unit $2$ proves the assertion with a single sign and
+exponent for all the prime divisors of $g$.
+\end{proof}
+
+\paragraph{Counting integers that avoid a set of primes.}
+Write $L(t)=\log(2t)$ for $t\ge1$. Suppose a fixed set of primes
+$\mathcal P$ satisfies
+\[
+ P(t):=\prod_{\substack{p\le t\\p\in\mathcal P}}(1-1/p)
+             \asymp L(t)^{-\delta},\qquad 0<\delta<1.
+\]
+Let $S(N,y)$ count the positive integers $m\le N$ divisible by no
+$p\in\mathcal P$ with $p>y$. Uniformly for $1\le y\le N$, $N\ge2$,
+\begin{equation}\label{eq:pd-avoid}
+ S(N,y)\ll N\bigl(L(y)/L(N)\bigr)^\delta .
+\end{equation}
+Indeed, the indicator $f(m)$ of these integers is completely
+multiplicative. From $\log n=\sum_{r\mid n}\Lambda(r)$ and
+Chebyshev's bound $\psi(t)=\sum_{r\le t}\Lambda(r)\ll t$ we obtain
+\[
+ \sum_{n\le N}f(n)\log n
+ \le\sum_{m\le N}f(m)\psi(N/m)
+ \ll N\sum_{m\le N}\frac{f(m)}m .
+\]
+Also $\log(N/n)\le N/n$. Adding its contribution gives
+$S(N,y)\log N\ll N\sum_{m\le N}f(m)/m$. The last sum is bounded by
+the Euler product over the allowed primes up to $N$. By ordinary
+Mertens, this is at most a constant times $L(N)P(N)/P(y)$.
+This proves \eqref{eq:pd-avoid}, with a constant depending only on
+the fixed prime set and its product bound.
+
+\paragraph{The prime sets used in the sieve.}
+Fix an odd squarefree $h>1$ coprime to $6$. For $s=\pm1$ and
+$0\le b<h$, let $u=s\,2\,3^b$. Define $\mathcal P_{s,b}$ to be
+the primes $p\nmid6h$ for which $T^h=u$ has no solution in
+$\mathbb F_p$. We claim that their Mertens product satisfies
+\begin{equation}\label{eq:pd-frob}
+ \prod_{\substack{p\le t\\p\in\mathcal P_{s,b}}}(1-1/p)
+ \asymp_h L(t)^{-\delta_h},\qquad
+ \delta_h=1-\frac{\varphi(h)}{h}.
+\end{equation}
+
+Let $F=\mathbb Q(\zeta_h)$, with $\zeta_h$ a primitive $h$th root of
+unity, and let $\alpha^h=u$. The prime $2$ is unramified in $F$,
+so $u$ has valuation one at every prime of $F$ over $2$.
+Eisenstein's criterion there makes $T^h-u$ irreducible over $F$.
+The splitting field $E=F(\alpha)$ therefore has degree $h\varphi(h)$
+over $\mathbb Q$. Label the roots by $j\in\mathbb Z/h\mathbb Z$ as
+$\zeta_h^j\alpha$. Each automorphism acts by $j\mapsto v+tj$,
+where $t$ is a unit modulo $h$. This action is faithful, and there
+are exactly $h\varphi(h)$ such maps. It is the full affine group.
+
+At $p\nmid6h$ the polynomial has distinct roots modulo $p$ in its
+splitting field. It has a root in $\mathbb F_p$ exactly when the
+Frobenius permutation fixes a root. The Chinese remainder theorem
+identifies the affine group with the product of the affine groups on
+$\mathbb F_\ell$ for $\ell\mid h$ prime. Of the $\ell(\ell-1)$ maps
+on one such field, all $\ell(\ell-2)$ with slope different from $1$
+have a fixed point, as does the identity. The fraction with a fixed
+point is $(\ell-1)/\ell$. Multiplying these fractions gives
+$\varphi(h)/h$. The permutations with no fixed point form a union of
+conjugacy classes of proportion $\delta_h$. Apply the unconditional
+Mertens theorem for Chebotarev sets \cite[Theorem~A]{AKK} to each of
+these classes for the fixed extension $E/\mathbb Q$ and multiply the
+products. Omitting the primes dividing $6h$ changes only a constant.
+For fixed $h$ there are only finitely many $s,b$, giving
+\eqref{eq:pd-frob} uniformly over them.
+
+\begin{proof}[Proof of Theorem~\ref{thm:pd-asymptotic}]
+Take $M>1$, $M\equiv1\pmod3$, $\dim_H C_M=0$, and put $q=M+1$. Define
+\[
+ d=\max\bigl(\{1\}\cup\{a\in\mathscr D:a\mid q\}\bigr),\qquad
+ g=\prod_{\substack{p\mid q,\ p\ {\rm prime}\\p>\max(3,d)}}p .
+\]
+Each $p\mid g$ exceeds every $a\in\mathscr D$ dividing $q$.
+When $g>1$, Lemma~\ref{lem:pd-prime} gives $2\equiv s3^k\pmod g$.
+Choose $0\le b<h$ with $k+b\equiv0\pmod h$. Then
+$s\,2\,3^b\equiv 3^{k+b}\pmod g$, an $h$th power modulo every
+$p\mid g$. It follows that $m=q/d$ avoids every
+$p\in\mathcal P_{s,b}$ with $p>d$. This also holds for $g=1$,
+when $q$ has no prime divisor greater than $\max(3,d)$ and one may
+choose any $s,b$.
+
+Theorem~\ref{thm:pd-denominators} implies the finite moment
+\begin{equation}\label{eq:pd-logmoment}
+ \sum_{d\in\mathscr D\cup\{1\}} \frac{L(d)^{\delta_h}}d<\infty .
+\end{equation}
+Indeed, partial summation reduces convergence to that of
+\[
+ \int_2^\infty L(t)^{\delta_h-1}
+       \big((\log t)^{-9}+t^{-\kappa}\big)\,\frac{dt}{t}.
+\]
+Put $x=X+1$. For $d\le\sqrt x$ we apply \eqref{eq:pd-avoid} with
+$y=d$ and $N=x/d$. Since $L(N)\ge\frac12 L(x)$, summing over the
+finitely many $s,b$ and all $d\in\mathscr D\cup\{1\}$ in this range
+costs $O_h(x/L(x)^{\delta_h})$ by \eqref{eq:pd-logmoment}. For
+$d>\sqrt x$ the union bound over multiples of $d$ costs at most
+$x\sum_{d\in\mathscr D,\,d>\sqrt x}1/d\ll x/L(x)^9$.
+Thus the number of exceptions among $M\equiv1\pmod3$ is
+$O_h(X/L(X)^{\delta_h})$.
+
+The product $\prod_{\ell\mid h}(1-1/\ell)$ can be made smaller than
+any prescribed $\varepsilon>0$ by taking $h$ to be the product of
+sufficiently many primes $\ell\ge5$. Fix this $h$ before letting
+$X\to\infty$. Then $\delta_h>1-\varepsilon$.
+
+Finally $C_u=\{0\}$ for $u\equiv2\pmod3$ by the lowest nonzero
+trit, and $C_{3^eu}=C_u$ since a power of $3$ shifts digits. The
+candidates $M=3^eu\le X$ with $u\equiv1\pmod3$ number
+$X/3^{e+1}+O(1)$ for each $0\le e\le\log_3 X$. Their total is
+$X/2+O(\log X)$. For $3^e\le\sqrt X$, the logarithm at $X/3^e$
+is comparable to the logarithm at $X$, and the errors sum geometrically.
+All higher valuations together account for at most $\sqrt X$ integers.
+This proves the stated estimate. Its implied constant depends on
+$\varepsilon$ through the choice of $h$.
+\end{proof}
+
+\paragraph{An elementary exponent.}
+The same counting argument gives $O(X/(\log X)^{1/2})$ using only
+quadratic reciprocity and Mertens' theorem for progressions for the
+prime product. For $g>1$ reduce the common exponent modulo $2$.
+For one fixed $u\in\{2,-2,6,-6\}$, every $p\mid g$ has
+$\left(\frac{u}{p}\right)=1$. Each of these four nonprincipal
+quadratic characters on $(\mathbb Z/24\mathbb Z)^\times$ is negative
+on half of the reduced residue classes. Their individual prime sets
+therefore satisfy \eqref{eq:pd-frob} with exponent $1/2$ by
+\cite[Theorem~1]{Williams1974}. Summing the four sieve bounds proves
+the claim, with the case $g=1$ included as above.
