@@ -42,9 +42,12 @@ and vanishing $3$-adic nesting constants}
 Let $\Sigma\subset\Z_3$ be the ternary Cantor set with digits $0,1$.
 For a positive integer $M$, let $C_M=\{x\in\Sigma:Mx\in\Sigma\}$.
 We show that the number of $M\le X$ with $\dimH C_M>0$ is
-$X/2+O(X(\log X/\log\log X)^{-9/73})$. This determines the natural
-density in Lagarias's Problem~1.11. The proof uses a prime divisor of
-$M+1$ to detect branching in the carry graph.
+$X/2+O_\varepsilon(X/(\log X)^{1-\varepsilon})$ for each fixed
+$0<\varepsilon<1$. This gives the natural density in Lagarias's
+Problem~1.11. At a multiplier of dimension zero, a carry cycle forces
+one signed power of $3$ to equal $2$ simultaneously modulo the large
+prime divisors of $M+1$. A sieve using fixed splitting fields bounds
+the number of such multipliers.
 We also determine the generalized exceptional-set dimension and nesting
 constant exactly: $\dimH E_*=\dimP E_*=\Gamma_*=(\log_3 2)/2$.
 This matches the lower bound of Abram--Lagarias, based on Bolshakov's
@@ -1403,6 +1406,19 @@ manuscript is attributed solely to Timofei Iuzhakov.
 \input{typical_intersections.tex}
 \input{circle_targets.tex}
 
+\section*{Verification of the integer multiplier count}
+The proof of Theorem~\ref{thm:pd-asymptotic} uses the denominator
+estimate in Theorem~\ref{thm:pd-denominators}, the common exponent in
+Lemma~\ref{lem:pd-prime}, and a Mertens product for each fixed
+splitting field.
+A separate finite calculation uses ternary long division to find
+Cantor denominators and constructs the original carry graph directly.
+For $1<M\le2000$ with $M\equiv1\pmod3$, the composite modulus in
+the proof certifies 154 multipliers, including 32 for which none of
+its individual prime divisors suffices. All 154 original graphs
+have a reachable strongly connected component with branching.
+The verification program accompanies the manuscript.
+
 \section*{Verification added in version 4}
 Five additional finite audit programs check the generalized pair-capacity
 and carry identities, the causal palette construction and finite tree
@@ -1497,8 +1513,8 @@ research preprint, release v1.0.0 (5 November 2026), Lemma~2.1 and Appendix~A.
 \url{https://github.com/ppadfoot/lagarias-zero-dimension/releases/tag/v1.0.0}.
 \bibitem{LagariasArxiv}
 J. C. Lagarias,
-\emph{Ternary expansions of powers of 2}, arXiv manuscript.
-\href{https://arxiv.org/abs/math/0512006}{arXiv:math/0512006}.
+\href{https://arxiv.org/abs/math/0512006}{\emph{Ternary expansions of
+powers of 2}}, arXiv:math/0512006.
 
 \bibitem{DeVos}
 M. DeVos,
@@ -1512,13 +1528,18 @@ J. Fractal Geom. \textbf{1} (2014), 349--390.
 \href{https://arxiv.org/abs/1308.3133}{arXiv:1308.3133}.
 \bibitem{KP2005}
 P. Kurlberg and C. Pomerance,
-\emph{On the period of the linear congruential and power generators},
+\emph{On the periods of the linear congruential and power generators},
 Acta Arith. \textbf{119} (2005), 149--169.
-\href{https://arxiv.org/abs/math/0405120}{arXiv:math/0405120v2}.
+\href{https://doi.org/10.4064/aa119-2-2}{DOI}.
 \bibitem{Williams1974}
 K. S. Williams, \emph{Mertens' theorem for arithmetic progressions},
 J. Number Theory \textbf{6} (1974), 353--359.
 \href{https://doi.org/10.1016/0022-314X(74)90032-8}{DOI}.
+\bibitem{AKK}
+S. Arango-Pi\~neros, D. Keliher and C. Keyes,
+\emph{Mertens' theorem for Chebotarev sets},
+Int. J. Number Theory \textbf{18} (2022), 1823--1842.
+\href{https://doi.org/10.1142/S1793042122500932}{DOI}.
 \bibitem{BaiEtAl}
 J. H. Bai, J. Meleshko, S. Riasat and J. Shallit,
 \emph{Quotients of palindromic and antipalindromic numbers},

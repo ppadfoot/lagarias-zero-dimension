@@ -1,77 +1,43 @@
 # Density of integer multipliers with a positive-dimensional ternary Cantor intersection
 
-Timofei Iuzhakov · Reading version of Theorem 14.8 in the [revised manuscript](lagarias_zero_dimension.pdf) · 5 December 2026
+Timofei Iuzhakov · 5 December 2026 · [Theorem 14.8 and Lemma 14.9 in the manuscript](lagarias_zero_dimension.pdf)
 
-Let $\Sigma\subset\mathbb Z_3$ consist of the $3$-adic integers with ternary digits in $\{0,1\}$. For a positive integer $M$, let $C_M=\{x\in\Sigma:Mx\in\Sigma\}$. Hausdorff dimension is taken in the $3$-adic metric. Write $M_H(X)=\#\{1\le M\le X:\dim_H C_M>0\}$.
-
-**Theorem.** As $X\to\infty$,
-
+Let $\Sigma\subset\mathbb Z_3$ be the set with ternary digits 0 and 1, and let $M_H(X)$ count the positive integers $M\le X$ for which $C_M=\{x\in\Sigma:Mx\in\Sigma\}$ has positive Hausdorff dimension. For every fixed $0<\varepsilon<1$,
 $$
-M_H(X)=\frac{X}{2}+
-O\!\left(X\left(\frac{\log X}{\log\log X}\right)^{-9/73}\right).
+M_H(X)=\frac X2+O_\varepsilon\!\left(\frac{X}{(\log X)^{1-\varepsilon}}\right).
 $$
 
-This sharpens Theorem 14.1 of v4.0.0, which gave $M_H(X)\asymp X$, and gives an asymptotic answer to Problem 1.11 in the journal version of Lagarias's paper. The proof uses the denominator estimate of Theorem 14.2 of v4.0.0. The additional step is a prime-divisor criterion for branching in the carry graph. [Lagarias, Problem 1.11](https://doi.org/10.1112/jlms/jdn080) · [Theorems 14.1 and 14.2, including proofs](https://github.com/ppadfoot/lagarias-zero-dimension/blob/v4.0.0/paper/positive_density_section.tex)
+The implied constant may depend on $\varepsilon$. Theorem 14.1 gave linear order of growth. The new estimate gives the natural density and bounds the exceptions among the arithmetically admissible integers. [Full proof in §14.6](positive_density_section.tex) · [Lagarias, Problem 1.11](https://doi.org/10.1112/jlms/jdn080)
 
-## A prime-divisor criterion
+## Why the same exponent must work for several primes
 
-Let $K\subset[0,1]$ be the ordinary middle-thirds Cantor set. Write $\mathscr D$ for the integers $d>1$ coprime to $3$ which occur as reduced denominators of points of $K\cap(0,1)$.
-
-**Lemma.** Suppose $M>1$, $M\equiv1\pmod3$, and $q=M+1$. Suppose an odd prime $p\mid q$, $p\ne3$, satisfies both conditions below.
-
-1. In $(\mathbb Z/p\mathbb Z)^\times$, the residue $2$ lies outside $\{\pm3^j:j\in\mathbb Z\}$.
-2. There is no $d\in\mathscr D$ with $p\mid d\mid q$.
-
-Then $\dim_H C_M>0$.
-
-**Proof.** From carry $c=0$, read the input and output trits $a,b\in\{0,1\}$ along edges $3c'=c+Ma-b$. For $c\equiv0,1,2\pmod3$, respectively, the allowed pairs are $\{(0,0),(1,1)\}$, $\{(0,1)\}$ and $\{(1,0)\}$. All reachable carries are nonnegative. After $t$ trits, the input and output prefixes $A,B$ satisfy $3^t c=MA-B$, with $A\le(3^t-1)/2$. Thus $c<M/2$ and the reachable graph is finite. Passing to the $3$-adic limit shows that each infinite path gives a point of $C_M$.
-
-Set $n=2c+1$, so $0<n<q$. The transition rule becomes
+Let $\mathscr D$ be the reduced denominators $d>1$ coprime to 3 of rational points strictly between 0 and 1 in the ordinary middle-thirds Cantor set. Fix $M>1$ with $M\equiv1\bmod3$ and put $q=M+1$. Suppose $g>1$ is an odd squarefree divisor of $q$ and no prime dividing $g$ divides an element of $\mathscr D$ that divides $q$. If $C_M$ has dimension zero, then for a single sign $s$ and exponent $k\ge1$ we have
 
 $$
-3n'=n+2aq+2(1-a-b).
+2\equiv s3^k\pmod g .
 $$
 
-Delete vertices with $p\mid n$ and retain the part reachable from the initial vertex $n=1$. At an original one-exit vertex, $3n'\equiv n\pmod p$. At an original two-exit vertex, the possible residues for $3n'$ are $n+2$ and $n-2$. Since $p$ is odd they cannot both vanish. Every retained vertex therefore has an exit.
+To see this, read input and output trits $a,b$ from low to high. With carry $c$, the next carry satisfies $3c'=c+Ma-b$. The reachable graph is finite and $n=2c+1$ satisfies $0<n<q$. Delete the vertices with $g\mid n$ and retain the part reachable from $n=1$. At an original one-exit vertex, $3n'\equiv n\bmod g$. At an original two-exit vertex the targets satisfy $3n'\equiv n\pm2\bmod g$. Their difference is 4, so at least one exit survives.
 
-Choose a terminal strongly connected component of the retained graph. If a vertex has two exits in it, follow each exit by a path back to that vertex. The resulting return words $U,V$ have different first input trits. The words $UV$ and $VU$ have equal length and different first trits. After a fixed prefix, all their concatenations lie in $C_M$ and form a Cantor set of dimension $\log 2/((|U|+|V|)\log 3)>0$.
+In a terminal strongly connected component, a vertex with two retained exits supplies two return words with different first trits. Concatenating the returns in either order gives two distinct equal-length blocks, whose arbitrary concatenations give positive Hausdorff dimension. In dimension zero the component must therefore be a cycle.
 
-Otherwise the component is a directed cycle. If every vertex originally had one exit, then $a+b=1$ throughout the cycle. Writing $r=n/q$ gives $3r'=r+2a$. For a cycle of length $\ell$ this yields
+If each vertex on the cycle originally had one exit, the recurrence $3(n'/q)=n/q+2a$ yields a purely periodic ternary expansion of $n/q$ with digits 0 and 2. Because $g$ is squarefree and $g\nmid n$, some $p\mid g$ survives in the reduced denominator, contradicting the hypothesis. On the other hand, at each vertex that lost an exit we have $n\equiv\pm2\bmod g$ and $3n'\equiv2n\bmod g$. From one such vertex to the next, say $k$ steps later, $3^kn_{\rm next}\equiv2n\bmod g$. Cancelling 2 gives the asserted congruence. Working modulo the product is what enforces a common sign and exponent.
 
-$$
-r=\frac{2\sum_{j=0}^{\ell-1}a_j3^j}{3^\ell-1}\in K\cap(0,1).
-$$
+## Counting the exceptions
 
-Its reduced denominator $d$ divides $q$ and is divisible by $p$, since $p\nmid n$. Also $3\nmid q$. This contradicts condition 2. In the remaining case the cycle contains a vertex that originally had two exits. At each such vertex one of the two targets was deleted, so $n\equiv\pm2\pmod p$ and the retained edge satisfies $3n'\equiv2n\pmod p$. If the next such vertex is $k\ge1$ steps away, the intervening one-exit transitions give $3^k n_{\mathrm{next}}\equiv2n\pmod p$. Both endpoints have residue $\pm2$, contradicting condition 1. The branching case follows. ∎
+For a zero-dimensional multiplier let $d$ be the largest element of $\mathscr D$ dividing $q$, taking $d=1$ if there is none. Use for $g$ the product of **all** primes $p\mid q$ with $p>\max(3,d)$. Fix a squarefree $h>1$ composed of primes at least 5. Choose $0\le b<h$ with $b\equiv-k\bmod h$. Then $s\,2\,3^b\equiv3^{k+b}\bmod g$. Every prime divisor of $g$ outside $6h$ admits an $h$th root of the same integer $u=s\,2\,3^b$. When $g=1$ the condition holds vacuously.
 
-## Counting the multipliers
+For each of the finitely many $u$, the primes $p\nmid6h$ for which $T^h=u$ has **no root** in $\mathbb F_p$ have a Mertens product of order $(\log t)^{-\delta_h}$ up to $t$, where $\delta_h=1-\varphi(h)/h$. Indeed, 2 is unramified in $\mathbb Q(\zeta_h)$ and $u$ has valuation one above 2. Eisenstein's criterion gives splitting-field degree $h\varphi(h)$ over $\mathbb Q$. Its action on the roots is therefore the full group of permutations $j\mapsto v+tj$ modulo $h$, with $t$ a unit. Having a root modulo $p$ means that the Frobenius permutation fixes a root. For $\ell\mid h$ prime the fraction of affine maps of $\mathbb F_\ell$ with a fixed point is $(\ell-1)/\ell$. The Chinese remainder theorem multiplies these fractions, giving $\varphi(h)/h$. Applying the Mertens theorem for Chebotarev sets to the complementary conjugacy classes gives the product estimate. [Arango-Piñeros, Keliher and Keyes, Theorem A](https://doi.org/10.1142/S1793042122500932)
 
-For each prime $p\equiv13\pmod{24}$, quadratic reciprocity gives $(3/p)=(-1/p)=1$ and $(2/p)=-1$. Thus condition 1 holds. Take a cutoff $Y$. By the lemma, any exceptional $M>1$ with $M\equiv1\pmod3$ and $\dim_H C_M=0$ must satisfy at least one of the following conditions on $q=M+1$:
+Write $L(t)=\log(2t)$. If a fixed prime set has product of order $L(t)^{-\delta}$, the number of $m\le N$ avoiding its primes larger than $d$ is $\ll N(L(d)/L(N))^\delta$ uniformly for $1\le d\le N$, $N\ge2$. For the completely multiplicative indicator $f$, the identity $\log n=\sum_{r\mid n}\Lambda(r)$ and Chebyshev's estimate give $\sum_{n\le N}f(n)\log n\ll N\sum_{m\le N}f(m)/m$. Adding the terms with $\log(N/n)\le N/n$ and bounding the reciprocal sum by the Euler product of the allowed primes gives the claim.
 
-- Some $d\in\mathscr D$, $d>Y$, divides $q$.
-- No prime $p>Y$ with $p\equiv13\pmod{24}$ divides $q$.
+Set $x=X+1$. For $d\le\sqrt x$ apply this bound to $m=q/d\le x/d$ and sum over the possible $s,b$. Theorem 14.2 gives $\sum_{d\in\mathscr D,\ d>Y}1/d\ll(\log Y)^{-9}+Y^{-\kappa}$ for some $\kappa>0$. Partial summation gives $\sum_{d\in\mathscr D}L(d)^{\delta_h}/d<\infty$. The small $d$ therefore contribute $O_h(x/L(x)^{\delta_h})$. Multiples of $d>\sqrt x$ contribute $O(x/L(x)^9)$ by the same tail bound. Choosing $h$ once for each $\varepsilon$, with $\varphi(h)/h<\varepsilon$, gives the asserted exceptional count in the class $1\bmod3$. The choice of field depends on $\varepsilon$.
 
-Theorem 14.2 gives $\sum_{d\in\mathscr D,\,d>Y}d^{-1}\ll(\log Y)^{-9}+Y^{-\kappa}$, where $\kappa=4/3-2\log_3 2>0$. The first condition therefore accounts for at most $(X+1)$ times this bound when $q\le X+1$. The unconditional arithmetic input to Theorem 14.2 is Lemma 10 of Kurlberg and Pomerance. [Kurlberg and Pomerance, Lemma 10](https://kurlberg.github.io/eprints/rsa.pdf#page=7)
+Finally $C_u=\{0\}$ for $u\equiv2\bmod3$ by the lowest nonzero trit, and $C_{3^eu}=C_u$ since a power of 3 shifts digits. Summing over the valuations gives $X/2+O(\log X)$ candidates. For $3^e\le\sqrt X$ the errors at $X/3^e$ sum geometrically, and all higher valuations together account for at most $\sqrt X$ integers.
 
-For the second condition take $k=2\lceil50\log\log X\rceil$, $z=X^{1/(10k)}$, and $Y=\exp((\log z)^{1/73})$. Let $P$ consist of the primes $Y<p\le z$ in the progression $13\bmod 24$, and put $\mu=\sum_{p\in P}p^{-1}$. The even Bonferroni truncation bounds the number of $q\le X+1$ avoiding $P$ by
+The manuscript also gives a proof of the exponent $1/2$ that uses only quadratic characters for the prime product. The common sign and the parity of $k$ select one of $2,-2,6,-6$, which must be a square modulo every $p\mid g$. Each of the four characters excludes half of the reduced residue classes modulo 24. [Williams, Mertens' theorem for progressions](https://doi.org/10.1016/0022-314X(74)90032-8)
 
-$$
-(X+1)\left(\prod_{p\in P}(1-1/p)+\sum_{j>k}\frac{\mu^j}{j!}\right)+O(kz^k).
-$$
-
-Indeed each divisibility count differs from $(X+1)$ divided by the product of the selected primes by at most one. There are $O(kz^k)$ products in the truncation, and the omitted elementary symmetric sum of degree $j$ is at most $\mu^j/j!$. For large $X$, $\mu\le2\log\log X$. Using $j!\ge(j/e)^j$ bounds the displayed tail by $O((\log X)^{-10})$. Also $z^k=X^{1/10}$. Mertens' theorem for this progression gives
-
-$$
-\prod_{p\in P}(1-1/p)\ll
-\left(\frac{\log Y}{\log z}\right)^{1/8}
-=(\log z)^{-9/73}.
-$$
-
-Here $\varphi(24)=8$. The choices of $Y,z$ give $(\log Y)^{-9}=(\log z)^{-9/73}$ and $\log z\asymp\log X/\log\log X$. This proves that the count of exceptions in the class $1\bmod3$ is $O(X(\log X/\log\log X)^{-9/73})$. [Williams, Mertens' theorem for arithmetic progressions](https://doi.org/10.1016/0022-314X(74)90032-8)
-
-Finally, $C_M=\{0\}$ for $M\equiv2\pmod3$, since the lowest nonzero trit of $Mx$ would be $2$. Also $C_{3^e u}=C_u$ for all $e\ge0$. At each valuation $e$, the admissible class $M=3^e u$, $u\equiv1\pmod3$, contributes $X/3^{e+1}+O(1)$ candidates. Their total is $X/2+O(\log X)$ by the geometric series. For $3^e\le\sqrt X$, the logarithmic factor in the error at $X/3^e$ is comparable to the factor at $X$, and the errors sum geometrically. All higher valuations together account for $O(\sqrt X)$ integers. This proves the theorem. ∎
-
-The density is over positive integer multipliers $M$. Erdős's finiteness question asks how often the single orbit $2^n\cdot1$ meets $\Sigma$. A density over $M$ does not determine the visits of that orbit. [Erdős Problem 406](https://www.erdosproblems.com/406)
+The finiteness of visits to $\Sigma$ by the particular orbit $2^n\cdot1$ remains open here. [Reproduce the finite check](../verification/verify_multiplier_density.py)
 
 ## Related results
 

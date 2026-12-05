@@ -4,7 +4,7 @@ Each release fixes a manuscript, its source, verification code and review record
 
 ## Working revision — 5 December 2026
 
-Theorem 14.8 determines the natural density of integer multipliers with a positive-dimensional 3-adic Cantor intersection. The proof adds a prime-divisor criterion to the denominator estimate in Theorem 14.2. [Manuscript](paper/lagarias_zero_dimension.pdf) · [Proof](paper/multiplier-density.md)
+Theorem 14.8 determines the natural density of integer multipliers with a positive-dimensional 3-adic Cantor intersection. For every fixed $0<\varepsilon<1$, the error is $O_\varepsilon(X/(\log X)^{1-\varepsilon})$. The proof combines Theorem 14.2 with a common signed-power congruence modulo a squarefree divisor of $M+1$ and a sieve for Frobenius classes. An argument using quadratic characters alone gives the exponent $1/2$. [Manuscript](paper/lagarias_zero_dimension.pdf) · [Proof](paper/multiplier-density.md)
 
 ## v4.0.0 — 12 November 2026
 
