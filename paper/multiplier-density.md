@@ -2,12 +2,13 @@
 
 Timofei Iuzhakov · 5 December 2026 · [Theorem 14.8 and Lemma 14.9 in the manuscript](lagarias_zero_dimension.pdf)
 
-Let $\Sigma\subset\mathbb Z_3$ be the set with ternary digits 0 and 1, and let $M_H(X)$ count the positive integers $M\le X$ for which $C_M=\{x\in\Sigma:Mx\in\Sigma\}$ has positive Hausdorff dimension. For every fixed $0<\varepsilon<1$,
-$$
-M_H(X)=\frac X2+O_\varepsilon\!\left(\frac{X}{(\log X)^{1-\varepsilon}}\right).
-$$
+Let $`\Sigma\subset\mathbb Z_3`$ be the set with ternary digits 0 and 1, and let $`M_H(X)`$ count the positive integers $`M\le X`$ for which $`C_M=\lbrace x\in\Sigma:Mx\in\Sigma\rbrace`$ has positive Hausdorff dimension. For every fixed $`0 \lt \varepsilon \lt 1`$,
 
-The implied constant may depend on $\varepsilon$. Theorem 14.1 gave linear order of growth. The new estimate gives the natural density and bounds the exceptions among the arithmetically admissible integers. [Full proof in §14.6](positive_density_section.tex) · [Lagarias, Problem 1.11](https://doi.org/10.1112/jlms/jdn080)
+```math
+M_H(X) = \frac{X}{2} + O_{\varepsilon}\left(\frac{X}{(\log X)^{1-\varepsilon}}\right).
+```
+
+The implied constant may depend on $`\varepsilon`$. Theorem 14.1 gave linear order of growth. The new estimate gives the natural density and bounds the exceptions among the arithmetically admissible integers. [Full proof in §14.6](positive_density_section.tex) · [Lagarias, Problem 1.11](https://doi.org/10.1112/jlms/jdn080)
 
 ## Why the same exponent must work for several primes
 

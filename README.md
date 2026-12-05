@@ -6,13 +6,13 @@ Contact email: <yuzhakovtimofei@gmail.com>
 
 ## Integer multipliers with a positive-dimensional intersection have density one half
 
-Let $\Sigma$ be the set of 3-adic integers whose ternary digits are 0 or 1, and let $M_H(X)$ count the positive integers $M\le X$ for which $\{x\in\Sigma:Mx\in\Sigma\}$ has positive Hausdorff dimension. Theorem 14.8 gives
+Let $`\Sigma`$ be the set of 3-adic integers whose ternary digits are 0 or 1, and let $`M_H(X)`$ count the positive integers $`M\le X`$ for which $`\lbrace x\in\Sigma:Mx\in\Sigma\rbrace`$ has positive Hausdorff dimension. For every fixed $`0 \lt \varepsilon \lt 1`$, Theorem 14.8 gives
 
-$$
-M_H(X)=\frac{X}{2}+O_\varepsilon\!\left(\frac{X}{(\log X)^{1-\varepsilon}}\right)\qquad(0<\varepsilon<1).
-$$
+```math
+M_H(X) = \frac{X}{2} + O_{\varepsilon}\left(\frac{X}{(\log X)^{1-\varepsilon}}\right).
+```
 
-For every fixed $0<\varepsilon<1$, this gives a quantitative answer to Lagarias's Problem 1.11. A carry cycle forces one sign and exponent to work simultaneously across the large prime divisors of $M+1$. A sieve bounds how often this can happen. After removing powers of 3, a multiplier with residue 2 modulo 3 has only the zero intersection point. The proof shows that almost every integer in the other unit class, 1 modulo 3, gives positive dimension. Whether the orbit of the fixed point 1 visits $\Sigma$ only finitely often under doubling remains open.
+This gives a quantitative answer to Lagarias's Problem 1.11. A carry cycle forces one sign and exponent to work simultaneously across the large prime divisors of $`M+1`$. A sieve bounds how often this can happen. After removing powers of 3, a multiplier with residue 2 modulo 3 has only the zero intersection point. The proof shows that almost every integer in the other unit class, 1 modulo 3, gives positive dimension. Whether the orbit of the fixed point 1 visits $`\Sigma`$ only finitely often under doubling remains open.
 
 [Revised manuscript (PDF)](paper/lagarias_zero_dimension.pdf) · [Proof in Section 14 (LaTeX)](paper/positive_density_section.tex) · [Read the proof on GitHub](paper/multiplier-density.md) · [Lagarias's original question](https://doi.org/10.1112/jlms/jdn080) · [Reproduce the finite check](verification/verify_multiplier_density.py)
 
