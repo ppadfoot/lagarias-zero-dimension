@@ -2,25 +2,25 @@
 
 Contact email: <yuzhakovtimofei@gmail.com>
 
-**Timofei Iuzhakov** · Research preprint · **Version 4.0.0 — 12 November 2026**
+**Timofei Iuzhakov** · Research preprint · **Working revision of 5 December 2026**
 
-## Exact multiplier density in Lagarias's Problem 1.11
+## Integer multipliers with a positive-dimensional intersection have density one half
 
-Let $\Sigma\subset\mathbb Z_3$ be the set with ternary digits $0,1$. Among positive integers $M\le X$, let $M_H(X)$ count those for which $\{x\in\Sigma:Mx\in\Sigma\}$ has positive Hausdorff dimension. The supplement proves
+Let $\Sigma$ be the set of 3-adic integers whose ternary digits are 0 or 1, and let $M_H(X)$ count the positive integers $M\le X$ for which $\{x\in\Sigma:Mx\in\Sigma\}$ has positive Hausdorff dimension. Theorem 14.8 gives
 
 $$
 M_H(X)=\frac{X}{2}+O\!\left(X\left(\frac{\log X}{\log\log X}\right)^{-9/73}\right).
 $$
 
-The leading constant $1/2$ is the density of integers whose lowest nonzero ternary digit is $1$. Almost every integer in that class gives a positive-dimensional intersection. Version 4, Theorem 14.1, established the order of growth $M_H(X)\asymp X$. [Proof of the asymptotic, added 5 December 2026](paper/multiplier-density.md) · [Lagarias's Problem 1.11](https://doi.org/10.1112/jlms/jdn080)
+This answers Lagarias's Problem 1.11 with a leading constant and an error bound. After removing powers of 3, a multiplier with residue 2 modulo 3 has only the zero intersection point. The proof shows that almost every integer in the other unit class, 1 modulo 3, gives positive dimension. Whether the orbit of the fixed point 1 visits $\Sigma$ only finitely often under doubling remains open.
 
-For Erdős's original Problem 406, the starting point is fixed at $1$ and the multipliers are $2^n$. Finiteness of those visits remains open. The dimension results for this doubling map appear below.
+[Revised manuscript (PDF)](paper/lagarias_zero_dimension.pdf) · [Proof in Section 14 (LaTeX)](paper/positive_density_section.tex) · [Read the proof on GitHub](paper/multiplier-density.md) · [Lagarias's original question](https://doi.org/10.1112/jlms/jdn080)
 
-## Manuscript v4.0.0
+## Earlier results
 
 The paper proves the dimension assertions in two conjectures of Lagarias: the 3-adic conjecture and the real conjecture. In both settings, it also proves the stronger conclusion of packing dimension zero. Version 2 added uniform finite-visit control. Version 3 added generic absence of three visits, digital rigidity and linear-order multiplier counting. **Version 4 now determines the generalized exceptional dimension exactly, computes the typical multiplicative-intersection dimension, and resolves the circle dimension question.**
 
-[**Read the current paper — 54 pages**](https://github.com/ppadfoot/lagarias-zero-dimension/releases/download/v4.0.0/lagarias_zero_dimension.pdf) · [v4 release](https://github.com/ppadfoot/lagarias-zero-dimension/releases/tag/v4.0.0) · [v3](https://github.com/ppadfoot/lagarias-zero-dimension/releases/tag/v3.0.0) · [v2](https://github.com/ppadfoot/lagarias-zero-dimension/releases/tag/v2.0.0) · [Original v1](https://github.com/ppadfoot/lagarias-zero-dimension/releases/tag/v1.0.0) · [How to cite](#citation)
+[**Archived v4.0.0 paper — 54 pages**](https://github.com/ppadfoot/lagarias-zero-dimension/releases/download/v4.0.0/lagarias_zero_dimension.pdf) · [v4 release](https://github.com/ppadfoot/lagarias-zero-dimension/releases/tag/v4.0.0) · [v3](https://github.com/ppadfoot/lagarias-zero-dimension/releases/tag/v3.0.0) · [v2](https://github.com/ppadfoot/lagarias-zero-dimension/releases/tag/v2.0.0) · [Original v1](https://github.com/ppadfoot/lagarias-zero-dimension/releases/tag/v1.0.0) · [How to cite](#citation)
 
 ## Version 4: exact dimensions and the circle problem
 
@@ -88,277 +88,7 @@ For the ternary Cantor set $`K_{01}\subset[0,1/2]`$ with digits 0 and 1 after th
 
 These are complete qualitative results for infinite families. The first argument uses digital rigidity and exact nonlinear prefix blocks. The second independently connects carry graphs, rational Cantor points, multiplicative orders and a divisibility sieve. Neither uses the earlier dimension theorem as an unproved shortcut.
 
-For # Powers of two in ternary: zero-dimensional exceptional sets
-
-Contact email: <yuzhakovtimofei@gmail.com>
-
-**Timofei Iuzhakov** · Research preprint · **Version 4.0.0 — 12 November 2026**
-
-## Exact multiplier density in Lagarias's Problem 1.11
-
-Let $\Sigma\subset\mathbb Z_3$ be the set with ternary digits $0,1$. Among positive integers $M\le X$, let $M_H(X)$ count those for which $\{x\in\Sigma:Mx\in\Sigma\}$ has positive Hausdorff dimension. The supplement proves
-
-$$
-M_H(X)=\frac{X}{2}+O\!\left(X\left(\frac{\log X}{\log\log X}\right)^{-9/73}\right).
-$$
-
-The leading constant $1/2$ is the density of integers whose lowest nonzero ternary digit is $1$. Almost every integer in that class gives a positive-dimensional intersection. Version 4, Theorem 14.1, established the order of growth $M_H(X)\asymp X$. [Proof of the asymptotic, added 5 December 2026](paper/multiplier-density.md) · [Lagarias's Problem 1.11](https://doi.org/10.1112/jlms/jdn080)
-
-For Erdős's original Problem 406, the starting point is fixed at $1$ and the multipliers are $2^n$. Finiteness of those visits remains open. The dimension results for this doubling map appear below.
-
-## Manuscript v4.0.0
-
-The paper proves the dimension assertions in two conjectures of Lagarias: the 3-adic conjecture and the real conjecture. In both settings, it also proves the stronger conclusion of packing dimension zero. Version 2 added uniform finite-visit control. Version 3 added generic absence of three visits, digital rigidity and linear-order multiplier counting. **Version 4 now determines the generalized exceptional dimension exactly, computes the typical multiplicative-intersection dimension, and resolves the circle dimension question.**
-
-[**Read the current paper — 54 pages**](https://github.com/ppadfoot/lagarias-zero-dimension/releases/download/v4.0.0/lagarias_zero_dimension.pdf) · [v4 release](https://github.com/ppadfoot/lagarias-zero-dimension/releases/tag/v4.0.0) · [v3](https://github.com/ppadfoot/lagarias-zero-dimension/releases/tag/v3.0.0) · [v2](https://github.com/ppadfoot/lagarias-zero-dimension/releases/tag/v2.0.0) · [Original v1](https://github.com/ppadfoot/lagarias-zero-dimension/releases/tag/v1.0.0) · [How to cite](#citation)
-
-## Version 4: exact dimensions and the circle problem
-
-**The same article, extended with three complete proof sections. The author, title and citation key `iuzhakov2026lagarias` stay the same. All proofs from v1–v3 remain included.**
-
-The new results distinguish three different questions: infinitely many **integer multipliers**, a **typical 3-adic multiplier**, and visits **modulo one**. They give exact dimension answers in each stated setting.
-
-| New result | Mathematical advance |
-| --- | --- |
-| **Exact generalized exceptional dimension — Section 15** | $`\dim_H E_*=\dim_P E_*=\Gamma_*=\tfrac12\log_3 2`$. The new upper bound matches the known lower bound and identifies the generalized nesting constant. |
-| **Quantitative and local strengthening — Section 15** | A convergence rate for finite intersections and the sharp bound $`\dim_A\bigcap_{\lambda\in\Lambda}\lambda^{-1}\Sigma\le\tfrac12\log_3 2`$ for every **fixed infinite family** of distinct unit multipliers. |
-| **Exact typical intersection dimension — Section 16** | For Haar-almost every $`\lambda\in1+3\mathbb Z_3`$, Hausdorff, packing and both box dimensions of $`C_\lambda=\Sigma\cap\lambda^{-1}\Sigma`$ equal $`\log_3(4/3)`$. |
-| **All-unit coding and the sharp dimension gap — Section 16** | An isometric coding extends the golden-ratio bound to arbitrary nonidentity 3-adic units and gives exact punctured dimension limits near $`\lambda=1`$. |
-| **Circle exceptional-set dimension — Section 17** | Zero Hausdorff and packing dimension for infinitely many visits modulo one, with the stated extension to fixed moving targets. |
-
-### 1. The generalized dimension is exactly one half of the Cantor dimension
-
-Let $`E_*`$ consist of points of $`\Sigma`$ for which infinitely many positive integer multipliers prime to 3 send the point back into $`\Sigma`$. Then
-
-```math
-\boxed{\dim_H E_*=\dim_P E_*=\Gamma_*=\frac{\log 2}{2\log 3}.}
-```
-
-**Why this matters.** Abram–Lagarias had already proved the lower bound using a construction of Bolshakov. Version 4 proves the matching upper bound and determines the constant $`\Gamma_*`$ from their generalized exceptional-set problem. It also quantifies convergence of the finite-visit dimensions. The new two-window argument is proved in full, including its causal coding and entropy estimates. [Original question and lower bound](https://ems.press/content/serial-article-files/37215)
-
-The generalized set $`E_*`$ is different from the dyadic set $`E_2`$: its dimension is positive, while the retained v1 theorem gives dimension zero for $`E_2`$. The Assouad estimate above concerns a **fixed common family** of multipliers; it is not an Assouad bound of one half for $`E_*`$ itself.
-
-### 2. A typical intersection has an exact dimension
-
-For almost every multiplier in $`1+3\mathbb Z_3`$,
-
-```math
-\boxed{\dim_H C_\lambda=\dim_P C_\lambda
-=\underline{\dim}_B C_\lambda=\overline{\dim}_B C_\lambda
-=\log_3(4/3).}
-```
-
-**Why this matters.** This computes the Haar-typical value in the parameter programme of Abram–Lagarias, §2.4. The proof combines an exact second moment, positivity of a convolution density and a separate block-measure argument for the homogeneous intersection. For every multiplier congruent to 2 modulo 3 the intersection is just $`\{0\}`$, so the two residue classes must be distinguished.
-
-This answers the typical-value question, not the full exceptional spectrum or the Baire-category problem. It does not choose a prescribed rational multiplier such as $`4^n`$.
-
-### 3. The circle question also has dimension zero
-
-For the ternary Cantor set $`K_{01}\subset[0,1/2]`$ with digits 0 and 1 after the ternary point, let $`E_{\mathbb T}`$ contain the points of the circle for which $`2^n x\bmod1\in K_{01}`$ infinitely often. Version 4 proves
-
-```math
-\boxed{\dim_H E_{\mathbb T}=\dim_P E_{\mathbb T}=0.}
-```
-
-**Why this matters.** This answers the separate circle question in §5 of Lagarias's arXiv manuscript. The same dimension conclusion holds for the standard middle-thirds target $`K_{02}=2K_{01}`$. A uniform affine transfer also handles the precisely stated fixed moving targets. The circle set still contains the dyadic rationals; dimension zero does not mean emptiness. [Lagarias's paper](https://arxiv.org/abs/math/0512006)
-
-[Version-4 source map and reviews](audit/v4/README.md) · [Version-4 checks](verification/v4/summary.json) · [Version history](CHANGELOG.md)
-
-## Version 3: two further qualitative advances
-
-**Version 3 extended the same article with the following results; they remain in version 4 with their original theorem numbering.**
-
-| New result | Mathematical advance |
-| --- | --- |
-| **Generic absence of three visits — Theorem 13.1** | For Haar-almost every unit base, **simultaneously every nonzero starting point** has at most two Cantor visits: $`E_b^{(3)}=\{0\}`$. |
-| **Exact digital rigidity — Theorem 13.2** | Complete classification of unit-coefficient ternary equations with maximal branching, with every permitted target at every finite depth. |
-| **Linear multiplier count — Theorem 14.1** | $`M_H(X)\asymp X`$. This determines the order of growth in Lagarias's Problem 2 (journal Problem 1.11). |
-| **A linear gap between two representation notions — Theorem 14.1** | $`\#((\mathcal M_H\setminus\mathcal M_C)\cap[1,X])\gg X`$: finite integer witnesses omit linearly many positive-dimensional intersections. |
-| **Summable Cantor denominators — Theorem 14.2** | A convergent reciprocal sum with a quantitative tail bound supplies the infinite divisibility sieve. |
-
-These are complete qualitative results for infinite families. The first argument uses digital rigidity and exact nonlinear prefix blocks. The second independently connects carry graphs, rational Cantor points, multiplicative orders and a divisibility sieve. Neither uses the earlier dimension theorem as an unproved shortcut.
-
-b=2`$, the point # Powers of two in ternary: zero-dimensional exceptional sets
-
-Contact email: <yuzhakovtimofei@gmail.com>
-
-**Timofei Iuzhakov** · Research preprint · **Version 4.0.0 — 12 November 2026**
-
-## Exact multiplier density in Lagarias's Problem 1.11
-
-Let $\Sigma\subset\mathbb Z_3$ be the set with ternary digits $0,1$. Among positive integers $M\le X$, let $M_H(X)$ count those for which $\{x\in\Sigma:Mx\in\Sigma\}$ has positive Hausdorff dimension. The supplement proves
-
-$$
-M_H(X)=\frac{X}{2}+O\!\left(X\left(\frac{\log X}{\log\log X}\right)^{-9/73}\right).
-$$
-
-The leading constant $1/2$ is the density of integers whose lowest nonzero ternary digit is $1$. Almost every integer in that class gives a positive-dimensional intersection. Version 4, Theorem 14.1, established the order of growth $M_H(X)\asymp X$. [Proof of the asymptotic, added 5 December 2026](paper/multiplier-density.md) · [Lagarias's Problem 1.11](https://doi.org/10.1112/jlms/jdn080)
-
-For Erdős's original Problem 406, the starting point is fixed at $1$ and the multipliers are $2^n$. Finiteness of those visits remains open. The dimension results for this doubling map appear below.
-
-## Manuscript v4.0.0
-
-The paper proves the dimension assertions in two conjectures of Lagarias: the 3-adic conjecture and the real conjecture. In both settings, it also proves the stronger conclusion of packing dimension zero. Version 2 added uniform finite-visit control. Version 3 added generic absence of three visits, digital rigidity and linear-order multiplier counting. **Version 4 now determines the generalized exceptional dimension exactly, computes the typical multiplicative-intersection dimension, and resolves the circle dimension question.**
-
-[**Read the current paper — 54 pages**](https://github.com/ppadfoot/lagarias-zero-dimension/releases/download/v4.0.0/lagarias_zero_dimension.pdf) · [v4 release](https://github.com/ppadfoot/lagarias-zero-dimension/releases/tag/v4.0.0) · [v3](https://github.com/ppadfoot/lagarias-zero-dimension/releases/tag/v3.0.0) · [v2](https://github.com/ppadfoot/lagarias-zero-dimension/releases/tag/v2.0.0) · [Original v1](https://github.com/ppadfoot/lagarias-zero-dimension/releases/tag/v1.0.0) · [How to cite](#citation)
-
-## Version 4: exact dimensions and the circle problem
-
-**The same article, extended with three complete proof sections. The author, title and citation key `iuzhakov2026lagarias` stay the same. All proofs from v1–v3 remain included.**
-
-The new results distinguish three different questions: infinitely many **integer multipliers**, a **typical 3-adic multiplier**, and visits **modulo one**. They give exact dimension answers in each stated setting.
-
-| New result | Mathematical advance |
-| --- | --- |
-| **Exact generalized exceptional dimension — Section 15** | $`\dim_H E_*=\dim_P E_*=\Gamma_*=\tfrac12\log_3 2`$. The new upper bound matches the known lower bound and identifies the generalized nesting constant. |
-| **Quantitative and local strengthening — Section 15** | A convergence rate for finite intersections and the sharp bound $`\dim_A\bigcap_{\lambda\in\Lambda}\lambda^{-1}\Sigma\le\tfrac12\log_3 2`$ for every **fixed infinite family** of distinct unit multipliers. |
-| **Exact typical intersection dimension — Section 16** | For Haar-almost every $`\lambda\in1+3\mathbb Z_3`$, Hausdorff, packing and both box dimensions of $`C_\lambda=\Sigma\cap\lambda^{-1}\Sigma`$ equal $`\log_3(4/3)`$. |
-| **All-unit coding and the sharp dimension gap — Section 16** | An isometric coding extends the golden-ratio bound to arbitrary nonidentity 3-adic units and gives exact punctured dimension limits near $`\lambda=1`$. |
-| **Circle exceptional-set dimension — Section 17** | Zero Hausdorff and packing dimension for infinitely many visits modulo one, with the stated extension to fixed moving targets. |
-
-### 1. The generalized dimension is exactly one half of the Cantor dimension
-
-Let $`E_*`$ consist of points of $`\Sigma`$ for which infinitely many positive integer multipliers prime to 3 send the point back into $`\Sigma`$. Then
-
-```math
-\boxed{\dim_H E_*=\dim_P E_*=\Gamma_*=\frac{\log 2}{2\log 3}.}
-```
-
-**Why this matters.** Abram–Lagarias had already proved the lower bound using a construction of Bolshakov. Version 4 proves the matching upper bound and determines the constant $`\Gamma_*`$ from their generalized exceptional-set problem. It also quantifies convergence of the finite-visit dimensions. The new two-window argument is proved in full, including its causal coding and entropy estimates. [Original question and lower bound](https://ems.press/content/serial-article-files/37215)
-
-The generalized set $`E_*`$ is different from the dyadic set $`E_2`$: its dimension is positive, while the retained v1 theorem gives dimension zero for $`E_2`$. The Assouad estimate above concerns a **fixed common family** of multipliers; it is not an Assouad bound of one half for $`E_*`$ itself.
-
-### 2. A typical intersection has an exact dimension
-
-For almost every multiplier in $`1+3\mathbb Z_3`$,
-
-```math
-\boxed{\dim_H C_\lambda=\dim_P C_\lambda
-=\underline{\dim}_B C_\lambda=\overline{\dim}_B C_\lambda
-=\log_3(4/3).}
-```
-
-**Why this matters.** This computes the Haar-typical value in the parameter programme of Abram–Lagarias, §2.4. The proof combines an exact second moment, positivity of a convolution density and a separate block-measure argument for the homogeneous intersection. For every multiplier congruent to 2 modulo 3 the intersection is just $`\{0\}`$, so the two residue classes must be distinguished.
-
-This answers the typical-value question, not the full exceptional spectrum or the Baire-category problem. It does not choose a prescribed rational multiplier such as $`4^n`$.
-
-### 3. The circle question also has dimension zero
-
-For the ternary Cantor set $`K_{01}\subset[0,1/2]`$ with digits 0 and 1 after the ternary point, let $`E_{\mathbb T}`$ contain the points of the circle for which $`2^n x\bmod1\in K_{01}`$ infinitely often. Version 4 proves
-
-```math
-\boxed{\dim_H E_{\mathbb T}=\dim_P E_{\mathbb T}=0.}
-```
-
-**Why this matters.** This answers the separate circle question in §5 of Lagarias's arXiv manuscript. The same dimension conclusion holds for the standard middle-thirds target $`K_{02}=2K_{01}`$. A uniform affine transfer also handles the precisely stated fixed moving targets. The circle set still contains the dyadic rationals; dimension zero does not mean emptiness. [Lagarias's paper](https://arxiv.org/abs/math/0512006)
-
-[Version-4 source map and reviews](audit/v4/README.md) · [Version-4 checks](verification/v4/summary.json) · [Version history](CHANGELOG.md)
-
-## Version 3: two further qualitative advances
-
-**Version 3 extended the same article with the following results; they remain in version 4 with their original theorem numbering.**
-
-| New result | Mathematical advance |
-| --- | --- |
-| **Generic absence of three visits — Theorem 13.1** | For Haar-almost every unit base, **simultaneously every nonzero starting point** has at most two Cantor visits: $`E_b^{(3)}=\{0\}`$. |
-| **Exact digital rigidity — Theorem 13.2** | Complete classification of unit-coefficient ternary equations with maximal branching, with every permitted target at every finite depth. |
-| **Linear multiplier count — Theorem 14.1** | $`M_H(X)\asymp X`$. This determines the order of growth in Lagarias's Problem 2 (journal Problem 1.11). |
-| **A linear gap between two representation notions — Theorem 14.1** | $`\#((\mathcal M_H\setminus\mathcal M_C)\cap[1,X])\gg X`$: finite integer witnesses omit linearly many positive-dimensional intersections. |
-| **Summable Cantor denominators — Theorem 14.2** | A convergent reciprocal sum with a quantitative tail bound supplies the infinite divisibility sieve. |
-
-These are complete qualitative results for infinite families. The first argument uses digital rigidity and exact nonlinear prefix blocks. The second independently connects carry graphs, rational Cantor points, multiplicative orders and a divisibility sieve. Neither uses the earlier dimension theorem as an unproved shortcut.
-
-1`$ has three known visits at exponents # Powers of two in ternary: zero-dimensional exceptional sets
-
-Contact email: <yuzhakovtimofei@gmail.com>
-
-**Timofei Iuzhakov** · Research preprint · **Version 4.0.0 — 12 November 2026**
-
-## Exact multiplier density in Lagarias's Problem 1.11
-
-Let $\Sigma\subset\mathbb Z_3$ be the set with ternary digits $0,1$. Among positive integers $M\le X$, let $M_H(X)$ count those for which $\{x\in\Sigma:Mx\in\Sigma\}$ has positive Hausdorff dimension. The supplement proves
-
-$$
-M_H(X)=\frac{X}{2}+O\!\left(X\left(\frac{\log X}{\log\log X}\right)^{-9/73}\right).
-$$
-
-The leading constant $1/2$ is the density of integers whose lowest nonzero ternary digit is $1$. Almost every integer in that class gives a positive-dimensional intersection. Version 4, Theorem 14.1, established the order of growth $M_H(X)\asymp X$. [Proof of the asymptotic, added 5 December 2026](paper/multiplier-density.md) · [Lagarias's Problem 1.11](https://doi.org/10.1112/jlms/jdn080)
-
-For Erdős's original Problem 406, the starting point is fixed at $1$ and the multipliers are $2^n$. Finiteness of those visits remains open. The dimension results for this doubling map appear below.
-
-## Manuscript v4.0.0
-
-The paper proves the dimension assertions in two conjectures of Lagarias: the 3-adic conjecture and the real conjecture. In both settings, it also proves the stronger conclusion of packing dimension zero. Version 2 added uniform finite-visit control. Version 3 added generic absence of three visits, digital rigidity and linear-order multiplier counting. **Version 4 now determines the generalized exceptional dimension exactly, computes the typical multiplicative-intersection dimension, and resolves the circle dimension question.**
-
-[**Read the current paper — 54 pages**](https://github.com/ppadfoot/lagarias-zero-dimension/releases/download/v4.0.0/lagarias_zero_dimension.pdf) · [v4 release](https://github.com/ppadfoot/lagarias-zero-dimension/releases/tag/v4.0.0) · [v3](https://github.com/ppadfoot/lagarias-zero-dimension/releases/tag/v3.0.0) · [v2](https://github.com/ppadfoot/lagarias-zero-dimension/releases/tag/v2.0.0) · [Original v1](https://github.com/ppadfoot/lagarias-zero-dimension/releases/tag/v1.0.0) · [How to cite](#citation)
-
-## Version 4: exact dimensions and the circle problem
-
-**The same article, extended with three complete proof sections. The author, title and citation key `iuzhakov2026lagarias` stay the same. All proofs from v1–v3 remain included.**
-
-The new results distinguish three different questions: infinitely many **integer multipliers**, a **typical 3-adic multiplier**, and visits **modulo one**. They give exact dimension answers in each stated setting.
-
-| New result | Mathematical advance |
-| --- | --- |
-| **Exact generalized exceptional dimension — Section 15** | $`\dim_H E_*=\dim_P E_*=\Gamma_*=\tfrac12\log_3 2`$. The new upper bound matches the known lower bound and identifies the generalized nesting constant. |
-| **Quantitative and local strengthening — Section 15** | A convergence rate for finite intersections and the sharp bound $`\dim_A\bigcap_{\lambda\in\Lambda}\lambda^{-1}\Sigma\le\tfrac12\log_3 2`$ for every **fixed infinite family** of distinct unit multipliers. |
-| **Exact typical intersection dimension — Section 16** | For Haar-almost every $`\lambda\in1+3\mathbb Z_3`$, Hausdorff, packing and both box dimensions of $`C_\lambda=\Sigma\cap\lambda^{-1}\Sigma`$ equal $`\log_3(4/3)`$. |
-| **All-unit coding and the sharp dimension gap — Section 16** | An isometric coding extends the golden-ratio bound to arbitrary nonidentity 3-adic units and gives exact punctured dimension limits near $`\lambda=1`$. |
-| **Circle exceptional-set dimension — Section 17** | Zero Hausdorff and packing dimension for infinitely many visits modulo one, with the stated extension to fixed moving targets. |
-
-### 1. The generalized dimension is exactly one half of the Cantor dimension
-
-Let $`E_*`$ consist of points of $`\Sigma`$ for which infinitely many positive integer multipliers prime to 3 send the point back into $`\Sigma`$. Then
-
-```math
-\boxed{\dim_H E_*=\dim_P E_*=\Gamma_*=\frac{\log 2}{2\log 3}.}
-```
-
-**Why this matters.** Abram–Lagarias had already proved the lower bound using a construction of Bolshakov. Version 4 proves the matching upper bound and determines the constant $`\Gamma_*`$ from their generalized exceptional-set problem. It also quantifies convergence of the finite-visit dimensions. The new two-window argument is proved in full, including its causal coding and entropy estimates. [Original question and lower bound](https://ems.press/content/serial-article-files/37215)
-
-The generalized set $`E_*`$ is different from the dyadic set $`E_2`$: its dimension is positive, while the retained v1 theorem gives dimension zero for $`E_2`$. The Assouad estimate above concerns a **fixed common family** of multipliers; it is not an Assouad bound of one half for $`E_*`$ itself.
-
-### 2. A typical intersection has an exact dimension
-
-For almost every multiplier in $`1+3\mathbb Z_3`$,
-
-```math
-\boxed{\dim_H C_\lambda=\dim_P C_\lambda
-=\underline{\dim}_B C_\lambda=\overline{\dim}_B C_\lambda
-=\log_3(4/3).}
-```
-
-**Why this matters.** This computes the Haar-typical value in the parameter programme of Abram–Lagarias, §2.4. The proof combines an exact second moment, positivity of a convolution density and a separate block-measure argument for the homogeneous intersection. For every multiplier congruent to 2 modulo 3 the intersection is just $`\{0\}`$, so the two residue classes must be distinguished.
-
-This answers the typical-value question, not the full exceptional spectrum or the Baire-category problem. It does not choose a prescribed rational multiplier such as $`4^n`$.
-
-### 3. The circle question also has dimension zero
-
-For the ternary Cantor set $`K_{01}\subset[0,1/2]`$ with digits 0 and 1 after the ternary point, let $`E_{\mathbb T}`$ contain the points of the circle for which $`2^n x\bmod1\in K_{01}`$ infinitely often. Version 4 proves
-
-```math
-\boxed{\dim_H E_{\mathbb T}=\dim_P E_{\mathbb T}=0.}
-```
-
-**Why this matters.** This answers the separate circle question in §5 of Lagarias's arXiv manuscript. The same dimension conclusion holds for the standard middle-thirds target $`K_{02}=2K_{01}`$. A uniform affine transfer also handles the precisely stated fixed moving targets. The circle set still contains the dyadic rationals; dimension zero does not mean emptiness. [Lagarias's paper](https://arxiv.org/abs/math/0512006)
-
-[Version-4 source map and reviews](audit/v4/README.md) · [Version-4 checks](verification/v4/summary.json) · [Version history](CHANGELOG.md)
-
-## Version 3: two further qualitative advances
-
-**Version 3 extended the same article with the following results; they remain in version 4 with their original theorem numbering.**
-
-| New result | Mathematical advance |
-| --- | --- |
-| **Generic absence of three visits — Theorem 13.1** | For Haar-almost every unit base, **simultaneously every nonzero starting point** has at most two Cantor visits: $`E_b^{(3)}=\{0\}`$. |
-| **Exact digital rigidity — Theorem 13.2** | Complete classification of unit-coefficient ternary equations with maximal branching, with every permitted target at every finite depth. |
-| **Linear multiplier count — Theorem 14.1** | $`M_H(X)\asymp X`$. This determines the order of growth in Lagarias's Problem 2 (journal Problem 1.11). |
-| **A linear gap between two representation notions — Theorem 14.1** | $`\#((\mathcal M_H\setminus\mathcal M_C)\cap[1,X])\gg X`$: finite integer witnesses omit linearly many positive-dimensional intersections. |
-| **Summable Cantor denominators — Theorem 14.2** | A convergent reciprocal sum with a quantitative tail bound supplies the infinite divisibility sieve. |
-
-These are complete qualitative results for infinite families. The first argument uses digital rigidity and exact nonlinear prefix blocks. The second independently connects carry graphs, rational Cantor points, multiplicative orders and a divisibility sieve. Neither uses the earlier dimension theorem as an unproved shortcut.
-
-0,2,8`$. The varying-base statement is an extension of Lagarias’s programme. The [subsequent multiplier-density proof](paper/multiplier-density.md) sharpens the counting part of Theorem 14.1 to $`M_H(X)\sim X/2`$.
+The generic-base theorem in version 3 leaves the prescribed base $b=2$ open. Theorem 14.8 in the working revision determines the density of integer multipliers.
 
 [Complete inventory and selection](INVENTORY.md) · [Question attribution](audit/v3/source_question_map.txt) · [Fresh reviews](audit/v3/README.md) · [Checklist](PUBLICATION_CHECKLIST.json)
 
@@ -433,7 +163,7 @@ These results determine the dimensions of the exceptional sets and strengthen th
 
 | Resource | Contents |
 | --- | --- |
-| [Current paper](paper/lagarias_zero_dimension.pdf) and [LaTeX source](paper/lagarias_zero_dimension.tex) | Complete v4 manuscript: all v1–v3 proofs, three new sections, and the unchanged causal-container appendix |
+| [Current paper](paper/lagarias_zero_dimension.pdf) and [LaTeX source](paper/lagarias_zero_dimension.tex) | Working revision including the density theorem and its proof in Section 14 |
 | [Version history](CHANGELOG.md) | Results introduced in each manuscript version, with links to the corresponding papers |
 | [Verification code](code/) and [recorded results](verification/combined_summary.json) | Original finite-container checks, exact linear checks, 632,835 real-transfer identities and 5,400 affine-carry identities |
 | [New v4 checks](code/v4/) and [recorded results](verification/v4/summary.json) | Five additional programs: generalized bounds, capacities and coding, generic-intersection identities, and exact circle transfer |
@@ -461,7 +191,7 @@ The finite programs supplement the general proofs. The manuscript and code recei
 
 **Keep the same citation key and identify the version:** v1 for the original 3-adic theorem; v2 for finite visits or the real theorem; v3 for rigidity, generic-base and linear-counting results; v4 for the exact generalized and typical dimensions or the circle theorem. The v1, v2, v3 and v4 releases retain their own papers, source archives and dates. The repository's current README may receive explanatory updates between manuscript releases; use a versioned release for a fixed reference.
 
-[CITATION.cff](CITATION.cff) and [CITATION.bib](CITATION.bib) describe the current manuscript:
+[CITATION.cff](CITATION.cff) and [CITATION.bib](CITATION.bib) identify the latest tagged release, v4.0.0:
 
 ```bibtex
 @unpublished{iuzhakov2026lagarias,

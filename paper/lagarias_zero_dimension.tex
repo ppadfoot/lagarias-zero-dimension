@@ -33,14 +33,19 @@
 \title{Zero dimension for the real exceptional set\protect\\
 and vanishing $3$-adic nesting constants}
 \author{Timofei Iuzhakov}
-\date{12 November 2026\\Version 4.0.0}
+\date{5 December 2026\\Working revision following version 4.0.0}
 \allowdisplaybreaks
 \emergencystretch=2em
 \begin{document}
 \maketitle
 \begin{abstract}
 Let $\Sigma\subset\Z_3$ be the ternary Cantor set with digits $0,1$.
-We determine the generalized exceptional-set dimension and nesting
+For a positive integer $M$, let $C_M=\{x\in\Sigma:Mx\in\Sigma\}$.
+We show that the number of $M\le X$ with $\dimH C_M>0$ is
+$X/2+O(X(\log X/\log\log X)^{-9/73})$. This determines the natural
+density in Lagarias's Problem~1.11. The proof uses a prime divisor of
+$M+1$ to detect branching in the carry graph.
+We also determine the generalized exceptional-set dimension and nesting
 constant exactly: $\dimH E_*=\dimP E_*=\Gamma_*=(\log_3 2)/2$.
 This matches the lower bound of Abram--Lagarias, based on Bolshakov's
 construction. The proof supplies a quantitative finite-intersection
@@ -55,7 +60,7 @@ golden-ratio bound for arbitrary nonidentity $3$-adic unit multipliers.
 A further affine transfer proves zero Hausdorff and packing dimension
 for the circle exceptional set and for the stated fixed moving targets.
 
-These results are added in version 4. The manuscript retains the
+The manuscript retains the
 complete proofs from versions 1--3: zero Hausdorff and packing
 dimension for the $3$-adic and full real exceptional sets of powers of
 two; vanishing dyadic finite-visit nesting constants; generic absence
@@ -66,18 +71,18 @@ $1\notin E_2$ remains unresolved.
 \end{abstract}
 
 \paragraph{Version history and stable citation.}
-This is version 4.0.0 of the same manuscript, with the same author,
-title and citation key \texttt{iuzhakov2026lagarias}.
+This working revision extends version 4.0.0. Its citation key is \texttt{iuzhakov2026lagarias}.
 Version 1.0.0 proved zero Hausdorff and packing dimension for $E_2$.
 Version 2.0.0 added uniform finite-visit covers, vanishing nesting
 constants and the full real exceptional-set theorem.
 Version 3.0.0 added the metric and linear-counting results in
 Sections~\ref{metric:section} and~\ref{sec:positive-density}.
 Their proof sections and the causal-container appendix are retained.
-The new proofs occupy Sections~\ref{gen:section},
+Version 4.0.0 added Sections~\ref{gen:section},
 \ref{typical:section} and~\ref{circle:section}.
-Earlier versioned releases remain unchanged; citations should identify
-the version and theorem used.
+The present revision extends Section~\ref{sec:positive-density} with
+Theorem~\ref{thm:pd-asymptotic}. It sharpens the linear-order estimate
+to an asymptotic formula over all positive integer multipliers.
 
 \paragraph{What is new in version 4.}
 Section~\ref{gen:section} determines $E_*$ and $\Gamma_*$ exactly,
@@ -96,8 +101,9 @@ These are separate proof branches, not steps of a proof for the point $1$.
 The retained zero-dimensional assertions concern Lagarias's Conjectures
 A and B in~\cite{LagariasArxiv}, numbered 1.4 and 1.7 in the journal
 version~\cite{Lagarias}. Version 3 answered the order-of-growth part of
-his Problem 2 (journal Problem 1.11), without determining a density
-constant. The new exact generalized dimension sharpens the bounds in
+his Problem 2 (journal Problem 1.11). Theorem~\ref{thm:pd-asymptotic}
+now determines the leading constant and bounds the remainder.
+The exact generalized dimension sharpens the bounds in
 Abram--Lagarias's generalized exceptional-set Problem 1.6 and identifies
 their nesting constant~\cite{AL2014}. Its positive lower bound was
 already known; the new contribution is the matching upper bound and
@@ -1509,6 +1515,18 @@ P. Kurlberg and C. Pomerance,
 \emph{On the period of the linear congruential and power generators},
 Acta Arith. \textbf{119} (2005), 149--169.
 \href{https://arxiv.org/abs/math/0405120}{arXiv:math/0405120v2}.
+\bibitem{Williams1974}
+K. S. Williams, \emph{Mertens' theorem for arithmetic progressions},
+J. Number Theory \textbf{6} (1974), 353--359.
+\href{https://doi.org/10.1016/0022-314X(74)90032-8}{DOI}.
+\bibitem{BaiEtAl}
+J. H. Bai, J. Meleshko, S. Riasat and J. Shallit,
+\emph{Quotients of palindromic and antipalindromic numbers},
+Integers \textbf{22} (2022), A96.
+\href{https://math.colgate.edu/~integers/w96/w96.pdf}{Journal article}.
+\bibitem{Yu2026}
+H. Yu, \emph{Ternary expansions of $2^n$}, preprint, 2026.
+\href{https://arxiv.org/abs/2611.35742}{arXiv:2611.35742}.
 \bibitem{Quotients}
 T. Iuzhakov, \emph{Integer quotients of ternary Cantor numbers:
 a power lower bound and an infinite exceptional family}, research

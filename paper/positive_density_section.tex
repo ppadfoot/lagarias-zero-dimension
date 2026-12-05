@@ -1,8 +1,8 @@
 % Author: Timofei Iuzhakov
 % Integration: amsmath, amssymb, amsthm, mathrsfs; theorem, lemma, proposition,
 % remark and proof environments. Bibliography keys: Lagarias, KP2005,
-% AL2014. No other local file is a mathematical dependency.
-\section{Summable denominators and positive-density multipliers}
+% AL2014, Williams1974. No other local file is a mathematical dependency.
+\section{Summable denominators and the density of integer multipliers}
 \label{sec:positive-density}
 
 Write
@@ -32,8 +32,8 @@ There are constants $c_1,c_2>0$ such that, for all sufficiently large $X$,
 \[
  M_H(X)\geq c_1X,\qquad M_H(X)-M_C(X)\geq c_2X.
 \]
-In particular $M_H(X)\asymp X$. This theorem does not assert that
-$M_H(X)/X$ has a limit, nor that this limit is $1/2$.
+In particular $M_H(X)\asymp X$. Theorem~\ref{thm:pd-asymptotic}
+below determines the leading constant.
 \end{theorem}
 
 The proof uses reduced denominators in the ordinary middle-thirds set
@@ -126,7 +126,7 @@ $3$-adic similarity and preserves dimension.
 
 For $n\geq2$ with $(n,3)=1$ let $\operatorname{ord}_n(3)$ be the multiplicative order
 of $3$ modulo $n$, and let $\lambda(n)$ be Carmichael's function.
-The only non-elementary input in this section is the following
+The small-order bound uses the following
 unconditional estimate, stated as Lemma~10 of \cite{KP2005}:
 \begin{equation}\label{eq:pd-kp}
  \#\{n\leq X:\lambda(n)\leq n\exp(- (\log\log n)^3)\}
@@ -312,10 +312,123 @@ $M_H(X)\asymp X$.
 \end{proof}
 
 \begin{remark}
-The positive density proved above belongs to the explicit sifted
-subfamily $\{q-1:q\in\mathcal Q\}$, not necessarily to all of
-$\mathcal M_H$. The separation estimate is not a linear lower bound
-for $M_C(X)$. These results concern varying integer multipliers; they
-make no finiteness assertion about the visits of a fixed nonzero
-$3$-adic point under multiplication by powers of $2$.
+The sieve above gives the density of the explicit subfamily
+$\{q-1:q\in\mathcal Q\}$. To count the whole of $\mathcal M_H$,
+we use a prime divisor of $M+1$ to find branching even when
+$M+1$ has a divisor in $\mathscr D$.
 \end{remark}
+
+\subsection{The density of all integer multipliers}
+
+\begin{theorem}\label{thm:pd-asymptotic}
+As $X\to\infty$,
+\[
+ M_H(X)=\frac{X}{2}+
+ O\!\left(X\left(\frac{\log X}{\log\log X}\right)^{-9/73}\right).
+\]
+In particular $\mathcal M_H$ has natural density $1/2$.
+\end{theorem}
+
+The count here is over all positive integers, as in
+\cite[Problem~1.11]{Lagarias}. The graph construction
+of \cite{AL2014} computes the dimension for a specified multiplier.
+Explicit infinite families and digit statistics are studied in \cite{ABL}.
+For the adjacent Problem~1.10, finite ternary quotients and their
+obstructions are studied in \cite[Section~1.4]{BaiEtAl}.
+For comparison, Yu's estimate \cite[Theorem~1.3]{Yu2026} counts
+exponents $n$ for which $2^n$ itself omits the digit $2$.
+
+\begin{lemma}\label{lem:pd-prime}
+Let $M>1$, $M\equiv1\pmod3$, and $q=M+1$. Suppose that $q$
+has an odd prime divisor $p$ such that
+\[
+ 2\notin\{\pm3^j\bmod p:j\in\mathbb Z\},\qquad
+ \{d\in\mathscr D:p\mid d,\ d\mid q\}=\varnothing.
+\]
+Then $\dim_H C_M>0$.
+\end{lemma}
+\begin{proof}
+For each reachable carry $c$ put $n=2c+1$, so $0<n<q$. The
+transition \eqref{eq:pd-carry} becomes
+\[
+ 3n'=n+2aq+2(1-a-b).
+\]
+Delete states with $p\mid n$ and keep the vertices reachable from
+$n=1$ in the remaining graph. A vertex with one original exit has
+$3n'\equiv n\pmod p$. At a vertex with two original exits the two
+residues for $3n'$ are $n+2$ and $n-2$. Since $p$ is odd, at least
+one exit survives. Thus the retained finite graph has no dead ends.
+
+Take a terminal strongly connected component. If one of its vertices has
+two retained exits, the return-word construction in the proof of
+Lemma~\ref{lem:pd-terminal} gives positive dimension.
+Otherwise every vertex of the component has one retained exit, and the
+component is a cycle. If every vertex on it had just one original
+exit, the cycle calculation in that same proof gives $n/q\in
+\mathcal C\cap(0,1)$. Its reduced denominator $d$ divides $q$ and
+is divisible by $p$ because $p\nmid n$. Also $3\nmid q$. Thus
+$d\in\mathscr D$, contrary to the hypothesis.
+
+It remains to consider vertices on the cycle that originally had two
+exits. At each such vertex one target was deleted, since an undeleted
+target would still be reachable and terminality would keep it in the
+component. Hence $n\equiv\pm2\pmod p$ and the surviving edge satisfies
+$3n'\equiv2n\pmod p$. Let $k\ge1$ be the distance to the next such
+vertex, possibly the same vertex after one turn. The intervening
+one-exit vertices give $3^kn_{\rm next}\equiv2n\pmod p$.
+Since both endpoint residues are $\pm2$, this yields
+$2\equiv\pm3^k\pmod p$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pd-asymptotic}]
+For every prime $p\equiv13\pmod{24}$, quadratic reciprocity gives
+$\left(\frac{-1}{p}\right)=\left(\frac{3}{p}\right)=1$ and
+$\left(\frac{2}{p}\right)=-1$. Thus $2$ lies outside
+$\{\pm3^j\bmod p:j\in\mathbb Z\}$. For a cutoff $Y$, suppose
+$M\equiv1\pmod3$ and $\dim_H C_M=0$. Lemma~\ref{lem:pd-prime}
+implies that either $M+1$ has a divisor $d\in\mathscr D$ with $d>Y$,
+or $M+1$ has no prime divisor $p>Y$ in this progression. The first
+case contributes at most
+\[
+ \sum_{\substack{d\in\mathscr D\\d>Y}}\left\lfloor\frac{X+1}{d}\right\rfloor
+ \ll (X+1)\big((\log Y)^{-9}+Y^{-\kappa}\big)
+\]
+by Theorem~\ref{thm:pd-denominators}.
+
+For the second case take $k=2\lceil50\log\log X\rceil$,
+$z=X^{1/(10k)}$ and $Y=\exp((\log z)^{1/73})$. Let $P$ be the set of
+primes $Y<p\le z$ with $p\equiv13\pmod{24}$ and set
+$\mu=\sum_{p\in P}p^{-1}$. Inclusion--exclusion truncated at the even
+index $k$ bounds the count of integers $q\le X+1$ avoiding $P$ by
+\[
+ (X+1)\left(\prod_{p\in P}(1-1/p)+\sum_{j>k}\frac{\mu^j}{j!}\right)
+ +O(kz^k).
+\]
+Indeed each floor contributes an error of at most one, and at most
+$1+\sum_{j=1}^k z^j$ products occur in the truncation.
+The elementary symmetric sum of degree $j$ in the reciprocals is
+at most $\mu^j/j!$. For large $X$ we have $\mu\le2\log\log X$ by
+Mertens' estimate. Since $j!\ge(j/e)^j$, the tail is
+$O((\log X)^{-10})$. Also $z^k=X^{1/10}$.
+
+By Mertens' theorem for progressions \cite[Theorem~1]{Williams1974},
+using $\varphi(24)=8$,
+\[
+ \prod_{p\in P}(1-1/p)
+ \ll \left(\frac{\log Y}{\log z}\right)^{1/8}
+ =(\log z)^{-9/73}.
+\]
+The same bound controls $(\log Y)^{-9}+Y^{-\kappa}$, and
+$\log z\asymp\log X/\log\log X$. This bounds the number of exceptions
+in the class $1\bmod3$ by the asserted error.
+
+Finally, $C_u=\{0\}$ for $u\equiv2\pmod3$ by the lowest nonzero
+trit, and $C_{3^eu}=C_u$ since multiplication by $3^e$ shifts the
+digits. The candidate integers $M=3^eu\le X$ with $u\equiv1\pmod3$
+number $X/3^{e+1}+O(1)$ for each $0\le e\le\log_3 X$. Their sum is
+$X/2+O(\log X)$. For $3^e\le\sqrt X$, the logarithmic factor in the
+error at $X/3^e$ is comparable to the factor at $X$ and the errors
+sum geometrically. All the remaining candidates are divisible by the
+smallest power of $3$ exceeding $\sqrt X$, so there are at most
+$\sqrt X$ of them. This proves the theorem.
+\end{proof}

@@ -1,6 +1,6 @@
 # Density of integer multipliers with a positive-dimensional ternary Cantor intersection
 
-Timofei Iuzhakov · Supplement to manuscript v4.0.0 · 5 December 2026
+Timofei Iuzhakov · Reading version of Theorem 14.8 in the [revised manuscript](lagarias_zero_dimension.pdf) · 5 December 2026
 
 Let $\Sigma\subset\mathbb Z_3$ consist of the $3$-adic integers with ternary digits in $\{0,1\}$. For a positive integer $M$, let $C_M=\{x\in\Sigma:Mx\in\Sigma\}$. Hausdorff dimension is taken in the $3$-adic metric. Write $M_H(X)=\#\{1\le M\le X:\dim_H C_M>0\}$.
 
@@ -72,3 +72,10 @@ Here $\varphi(24)=8$. The choices of $Y,z$ give $(\log Y)^{-9}=(\log z)^{-9/73}$
 Finally, $C_M=\{0\}$ for $M\equiv2\pmod3$, since the lowest nonzero trit of $Mx$ would be $2$. Also $C_{3^e u}=C_u$ for all $e\ge0$. At each valuation $e$, the admissible class $M=3^e u$, $u\equiv1\pmod3$, contributes $X/3^{e+1}+O(1)$ candidates. Their total is $X/2+O(\log X)$ by the geometric series. For $3^e\le\sqrt X$, the logarithmic factor in the error at $X/3^e$ is comparable to the factor at $X$, and the errors sum geometrically. All higher valuations together account for $O(\sqrt X)$ integers. This proves the theorem. ∎
 
 The density is over positive integer multipliers $M$. Erdős's finiteness question asks how often the single orbit $2^n\cdot1$ meets $\Sigma$. A density over $M$ does not determine the visits of that orbit. [Erdős Problem 406](https://www.erdosproblems.com/406)
+
+## Related results
+
+- Lagarias poses the counting question for positive-dimensional intersections as Problem 1.11 on page 567. The preceding Problem 1.10 counts finite integer quotients. He gives 52 as a multiplier that distinguishes the two conditions. [Lagarias, journal paper](https://doi.org/10.1112/jlms/jdn080)
+- Abram and Lagarias compute the dimension for a specified integer multiplier using a finite automaton. Abram, Bolshakov and Lagarias study explicit infinite families and record the residue obstruction modulo 3 and invariance under multiplication by 3. Those two facts already give the upper density bound of one half. Theorem 14.8 supplies the matching lower density and a bound on the number of exceptions. [Part I](https://doi.org/10.4171/JFG/11) · [Part II, introduction](https://arxiv.org/abs/1508.05967)
+- Bai, Meleshko, Riasat and Shallit study quotients with a finite numerator and denominator. Rahm, Solomon, Trauthwein and Weiss count rational points in the real Cantor set by denominator, while Shparlinski bounds the largest prime divisor of such a denominator. These are relevant to the finite-witness and denominator questions, respectively. [Finite quotients, §1.4](https://math.colgate.edu/~integers/w96/w96.pdf) · [Cantor rationals](https://arxiv.org/abs/1909.01198) · [Shparlinski, Theorem 1.1](https://doi.org/10.1017/S0004972720000386)
+- Han Yu answers a question from §1.6 of Lagarias's paper by estimating how many powers of two omit a ternary digit 2. His counting variable is the exponent of 2. [Yu, Theorem 1.3](https://arxiv.org/abs/2611.35742)
